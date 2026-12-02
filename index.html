@@ -140,6 +140,27 @@ footer .sig img{height:28px}
 @media(max-width:600px){.forms{grid-template-columns:repeat(2,auto)}}
 .flag{width:16px;height:11px;vertical-align:-1px;margin-left:3px;display:inline-block}
 .invite{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#f3f3f5;border-radius:12px;padding:10px 12px;margin:10px 0 4px;font-size:13px;color:#3a3d44}.invite .btn{flex:none}
+.pub{max-width:1240px;margin:8px auto 0;padding:8px max(4vw,16px) 24px}
+.pub[hidden]{display:none}
+.pub h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1}
+.pub .meta{color:var(--mut);font-size:14px;margin:4px 0 12px;max-width:70ch}
+.pubgrid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+@media(max-width:860px){.pubgrid{grid-template-columns:minmax(0,1fr)}}
+.pub .pitch{cursor:default;margin:0}
+.pub .slot{cursor:default}
+.pub .slot .pc{font-size:11px;font-weight:700;line-height:1;background:rgba(0,0,0,.45);border-radius:999px;padding:2px 6px;color:#fff}
+.pub .slot.craque .pc{background:#f5b301;color:#111214}
+.pubx{display:flex;flex-direction:column;gap:8px}
+.pubx .it{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px}
+.pubx .it .av{width:52px;height:52px;border-radius:50%;background:#e3e4e8;position:relative;display:grid;place-items:center;font-weight:600;color:#3a3d44}
+.pubx .it .av img.ph{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pubx .it .av .crest{position:absolute;right:-4px;bottom:-2px;width:22px;height:22px;object-fit:contain}
+.pubx .it small{display:block;font-size:12px;color:var(--mut)}
+.pubx .it b{font-size:16px}
+.pubx .it .pct{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;line-height:1}
+.pubx .it .pct span{display:block;font-size:11px;font-weight:400;color:var(--mut)}
+.pubnote{font-size:13px;color:var(--mut);margin:4px 0 0}
+dialog .vote{font-size:13px;color:#3a3d44;background:#f1e9fa;border-radius:10px;padding:8px 12px;margin:8px 0 0}
 .av .rm{left:-13px;top:-9px}.av .cq{right:-13px;top:-9px}
 @media(max-width:600px){.slot .av .rm,.slot .av .cq{width:20px;height:20px;top:-5px;border-width:1.5px}.slot .av .rm{left:-18px;font-size:12px;line-height:16px}.slot .av .cq{right:-18px;font-size:11px;line-height:17px}}
 </style>
@@ -160,6 +181,7 @@ footer .sig img{height:28px}
       <button class="btn" id="pModel" title="O maior modelo em cada vaga">Time do modelo</button>
       <button class="btn" id="pClear">Limpar</button>
       <button class="btn pri" id="art">Salvar a imagem</button>
+      <button class="btn" id="goPub" hidden>Seleção do público ↓</button>
     </div>
     <div class="pitch" id="pitch">
       <svg viewBox="0 0 68 86" preserveAspectRatio="none" aria-hidden="true">
@@ -203,6 +225,27 @@ footer .sig img{height:28px}
   </section>
 </main>
 
+<section class="pub" id="pub" hidden aria-label="Seleção do público">
+  <h2>Seleção do público</h2>
+  <p class="meta" id="pubMeta"></p>
+  <div class="pubgrid">
+    <div class="pitch" id="pubPitch">
+      <svg viewBox="0 0 68 86" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".35">
+          <rect x="2" y="2" width="64" height="82"/><line x1="2" y1="43" x2="66" y2="43"/><circle cx="34" cy="43" r="7"/>
+          <rect x="14" y="2" width="40" height="14"/><rect x="24" y="2" width="20" height="5"/>
+          <rect x="14" y="70" width="40" height="14"/><rect x="24" y="79" width="20" height="5"/>
+          <path d="M27.5 16a7.5 7.5 0 0 0 13 0M27.5 70a7.5 7.5 0 0 1 13 0"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="pubx" id="pubX"></div>
+      <p class="pubnote">O número em cada vaga é a parte dos times enviados que escalou aquele jogador naquela posição. Conta só time completo (os 11), um por aparelho: se a pessoa salvar de novo, vale o último. Atualiza a cada minuto. Não guardamos nenhum dado pessoal.</p>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div>
     <p><b>Modelo (0 a 100):</b> média simples entre o índice do canal e o percentil da nota (Sofascore + FotMob) entre os jogadores da mesma posição com 1.440+ minutos (16 jogos inteiros), mais um bônus de gols e assistências por 90 (pênalti vale meio gol) de até 30% do que falta para 100. Opções: 1.440+ minutos (16 jogos inteiros); sub-20: brasileiros nascidos a partir de 2006 com 750+ minutos. Grupos: 19 goleiros, 37 laterais, 36 zagueiros, 48 volantes, 46 meias e pontas, 21 centroavantes. Pontas são comparados com meias e pontas.</p>
@@ -215,6 +258,7 @@ footer .sig img{height:28px}
   <div class="row"><div class="seg" id="fmt" role="group" aria-label="Formato"><button data-k="story" aria-pressed="true">Story 9:16</button><button data-k="feed" aria-pressed="false">Feed 4:5</button></div><button class="btn" id="dClose">Fechar</button></div>
   <img class="prev" id="prev" alt="Prévia da arte da sua seleção">
   <div class="row"><button class="btn pri" id="dSave">Salvar a imagem</button></div>
+  <p class="vote" id="dVote" hidden></p>
   <div class="invite"><span id="inv">Montei a minha seleção do Brasileirão 2026. Monte a sua: vcanedo88.github.io/selecao-brasileirao</span><button class="btn" id="dCopy">Copiar convite</button></div>
   <p id="dHint">Se o botão não funcionar no seu aparelho, toque e segure a imagem (ou clique com o botão direito) para salvar.</p>
 </dialog>
@@ -419,7 +463,7 @@ async function drawArt(kind){
 const dlg=document.getElementById('dlg');let lastCanvas=null;
 async function showArt(){const c=await drawArt(fmt);lastCanvas=c;document.getElementById('prev').src=c.toDataURL('image/png');
  document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===fmt))}
-document.getElementById('art').onclick=async()=>{if(!picks.some(Boolean)){toast('Escale pelo menos um jogador antes.');return}await showArt();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+document.getElementById('art').onclick=async()=>{if(!picks.some(Boolean)){toast('Escale pelo menos um jogador antes.');return}await showArt();voteNote();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 document.getElementById('fmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fmt=b.dataset.k;showArt()});
 document.getElementById('dClose').onclick=()=>dlg.close();
 let downloads=null;
@@ -427,7 +471,7 @@ const SITE='https://vcanedo88.github.io/selecao-brasileirao/';
 const INVITE='Montei a minha seleção do Brasileirão 2026. Monte a sua: '+SITE;
 document.getElementById('dCopy').onclick=async()=>{try{await navigator.clipboard.writeText(INVITE);toast('Convite copiado. É só colar!')}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('inv'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selecionei o texto: copie e cole.')}};
 if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
-document.getElementById('dSave').onclick=async()=>{if(!lastCanvas)return;
+document.getElementById('dSave').onclick=async()=>{if(!lastCanvas)return;sendVote();
  const blob=await new Promise(r=>lastCanvas.toBlob(r,'image/png'));const fname=`minha-selecao-brasileirao-${fmt}.png`;
  if(!downloads){
   try{const file=new File([blob],fname,{type:'image/png'});
@@ -467,6 +511,39 @@ document.addEventListener('pointercancel',()=>{if(!drag)return;clearTimeout(drag
 document.addEventListener('contextmenu',e=>{if(drag&&drag.touchList)e.preventDefault()});
 active=order().find(i=>!picks[i])??S().length-1;filt=defFilt(active);
 render();
+
+/* ---------- seleção do público ---------- */
+const VOTE_URL='https://script.google.com/macros/s/AKfycbwb8kAcV7JH8N3LxDRrbdodBr4o1g_jrLsHe32pqMDxkUBtZn-SUbDW54IHzTd9dxDS/exec';
+const DEV=(()=>{try{let d=localStorage.getItem('selecao26dev');if(!d){d=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem('selecao26dev',d)}return d}catch(e){return Math.random().toString(36).slice(2,14)}})();
+const fullTeam=()=>picks.length===S().length&&picks.every(Boolean);
+function voteNote(){const e=document.getElementById('dVote');if(!VOTE_URL){e.hidden=true;return}e.hidden=false;
+ e.textContent=fullTeam()?'Ao salvar a imagem, o seu time entra na Seleção do público (anônimo, um por aparelho).':'Escale os 11 para o seu time entrar na Seleção do público.'}
+function sendVote(){if(!VOTE_URL||!fullTeam())return;const v={d:DEV,f:form,p:S().map((s,i)=>[s[0],picks[i]]),t:coach||'',r:rev||'',k:craque||''};
+ try{fetch(VOTE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(v)}).then(()=>setTimeout(loadPub,65000)).catch(()=>{})}catch(e){}}
+let PUB=null;
+async function loadPub(){if(!VOTE_URL)return;try{const r=await fetch(VOTE_URL+'?t='+Date.now());if(!r.ok)return;PUB=await r.json();drawPub()}catch(e){}}
+const pctOf=c=>Math.round(100*c/PUB.n)+'%';
+const topOf=(obj,ok=()=>true)=>Object.entries(obj||{}).filter(([id,c])=>byId[id]&&ok(byId[id])).sort((a,b)=>b[1]-a[1]);
+function drawPub(){const sec=document.getElementById('pub'),pp=document.getElementById('pubPitch');
+ sec.hidden=false;document.getElementById('goPub').hidden=false;pp.querySelectorAll('.slot').forEach(e=>e.remove());
+ if(!PUB||!PUB.n){document.getElementById('pubMeta').textContent='Ainda não chegou nenhum time completo. Escale os 11, salve a imagem e seja o primeiro.';document.getElementById('pubX').innerHTML='';return}
+ const F=Object.entries(PUB.forms||{}).filter(([k])=>FORMS[k]).sort((a,b)=>b[1]-a[1]);const fk=F.length?F[0][0]:'4-3-3';const SL=FORMS[fk];
+ const used=new Set(),place=new Array(SL.length).fill(null);
+ for(const t of ['GOL','LD','LE','ZAG','VOL','MEI','ATA']){const idx=SL.map((s,i)=>i).filter(i=>SL[i][0]===t);if(!idx.length)continue;
+  const c=topOf((PUB.pos||{})[t]).filter(([id])=>!used.has(id)).slice(0,idx.length);c.forEach(([id])=>used.add(id));
+  const left=[...c];for(const i of idx){const h=SL[i][3];if(!h)continue;const j=left.findIndex(([id])=>byId[id].role.toLowerCase().includes(HINT[h].toLowerCase()));if(j>=0)place[i]=left.splice(j,1)[0]}
+  for(const i of idx){if(!place[i]&&left.length)place[i]=left.shift()}}
+ const kq=topOf(PUB.cq)[0];
+ SL.forEach(([t,x,y],i)=>{const e=document.createElement('div');const c=place[i];
+  e.className='slot'+(c?' full':'')+(c&&kq&&kq[0]===c[0]?' craque':'');e.style.left=Math.min(88,Math.max(12,x))+'%';e.style.top=y+'%';
+  if(c){const p=byId[c[0]];e.innerHTML=`<span class="av">${avatar(p)}<img class="crest" src="${crest(p.c)}" alt=""></span><span class="nm">${esc(p.n)}</span><span class="pc">${pctOf(c[1])}</span>`}
+  else e.innerHTML=`<span class="av">–</span><span class="ps">${t}</span>`;pp.appendChild(e)});
+ document.getElementById('pubMeta').textContent=`${PUB.n.toLocaleString('pt-BR')} ${PUB.n===1?'time completo enviado':'times completos enviados'} · formação mais escolhida: ${fk} (${pctOf(F.length?F[0][1]:0)})${PUB.n<20?' · ainda poucos times: o resultado pode mudar muito':''}`;
+ const it=(lab,c,flag)=>{if(!c)return'';const p=byId[c[0]];return `<div class="it"><span class="av">${avatar(p)}<img class="crest" src="${crest(p.c)}" alt=""></span><span><small>${lab}${flag?' '+FLAG:''}</small><b>${esc(p.n)}</b></span><span class="pct">${pctOf(c[1])}<span>dos times</span></span></div>`};
+ document.getElementById('pubX').innerHTML=it('Craque mais escolhido',kq)+it('Técnico',topOf(PUB.tec)[0])+it('Revelação sub-20',topOf(PUB.s20)[0],true);
+}
+document.getElementById('goPub').onclick=()=>document.getElementById('pub').scrollIntoView({behavior:'smooth',block:'start'});
+if(VOTE_URL){loadPub();setInterval(()=>{if(!document.hidden)loadPub()},60000)}
 }
 </script>
 </body>
